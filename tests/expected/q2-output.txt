@@ -1,0 +1,24 @@
+=== Question 2: Transport Fares (Inheritance) ===
+Rate per km (Vehicle default): GHS 1.50
+
+Trotro
+  Reg: GR-1234-24 | Capacity: 15 | Route: Madina - 37 Station
+  Fare for 20 km: GHS 21.00
+
+Taxi
+  Reg: GT-5678-23 | Capacity: 4 | A/C: Yes
+  Fare for 20 km: GHS 48.00
+
+IntercityBus
+  Reg: AS-2468-22 | Capacity: 50 | Company: Kumasi Express
+  Fare for 20 km: GHS 50.00
+
+VipBus
+  Reg: GW-1357-21 | Capacity: 40 | Company: Royal Coach | Wi-Fi: Yes
+  Fare for 20 km: GHS 75.00
+
+--- Extra: the same taxi rule without A/C (no 20% increase) ---
+Taxi
+  Reg: GE-9999-24 | Capacity: 4 | A/C: No
+  Fare for 20 km: GHS 40.00
+

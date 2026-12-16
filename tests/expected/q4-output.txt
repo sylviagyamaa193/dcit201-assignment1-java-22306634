@@ -1,0 +1,18 @@
+=== Question 4: Student Notification Service (Abstraction) ===
+The long SMS has 226 characters (more than 160).
+
+--- sendAll() ---
+SENT [SMS] to 0241234567: "Your DCIT 201 assignment is du..." | Cost: GHS 0.05
+SENT [SMS] to 0551234567: "Dear student, the DCIT 201 mid..." | Cost: GHS 0.10
+SENT [Email] to ama.mensah@st.ug.edu.gh: "Lecture notes for week 5 are n..." | Cost: GHS 0.00
+SENT [Push] to tok_9f8e7d6c5b: "Room change: DCIT 201 is now i..." | Cost: GHS 0.00
+FAILED [SMS] invalid recipient: 24123
+FAILED [Email] invalid recipient: kofi.st.ug.edu.gh
+FAILED [Push] invalid recipient: tok_123
+Total cost of valid notifications: GHS 0.15
+
+--- scheduleAll("2026-12-20 08:00") (valid and Schedulable only) ---
+SMS to 0241234567 scheduled for 2026-12-20 08:00
+SMS to 0551234567 scheduled for 2026-12-20 08:00
+Email to ama.mensah@st.ug.edu.gh scheduled for 2026-12-20 08:00
+3 notifications scheduled (push notifications are not Schedulable).

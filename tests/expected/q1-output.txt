@@ -1,0 +1,48 @@
+=== Question 1: Mobile Money Wallet (Encapsulation) ===
+Created: Ama Mensah (024****567): GHS 0.00
+Created: Kofi Owusu (020****321): GHS 0.00
+
+--- Deposits ---
+Ama deposits GHS 2000.00                             -> success (expected: success)
+Ama deposits GHS -50.00 (negative amount)            -> failed  (expected: failed)
+Ama deposits GHS 0.00 (zero amount)                  -> failed  (expected: failed)
+Ama now: Ama Mensah (024****567): GHS 2000.00
+
+--- Withdrawals ---
+Ama withdraws GHS 100.00 with the wrong PIN          -> failed  (expected: failed)
+Ama withdraws GHS 300.00 with the correct PIN        -> success (expected: success)
+Ama now: Ama Mensah (024****567): GHS 1700.00
+
+--- Transfers ---
+Ama transfers GHS 500.00 to Kofi                     -> success (expected: success)
+Ama transfers GHS 50.00 to a null wallet             -> failed  (expected: failed)
+Ama transfers GHS 50.00 to her own wallet            -> failed  (expected: failed)
+Ama now: Ama Mensah (024****567): GHS 1200.00
+Kofi now: Kofi Owusu (020****321): GHS 500.00
+
+--- Withdrawal larger than the balance ---
+Kofi withdraws GHS 800.00 (balance is only 500.00)   -> failed  (expected: failed)
+
+--- Daily limit (GHS 5000.00) ---
+Kofi deposits GHS 10000.00                           -> success (expected: success)
+Kofi withdraws GHS 4000.00 (4000.00 out today)       -> success (expected: success)
+Kofi withdraws GHS 1500.00 (would make 5500.00)      -> failed  (expected: failed)
+Kofi withdraws GHS 1000.00 (exactly 5000.00)         -> success (expected: success)
+Kofi transfers GHS 100.00 to Ama (limit used up)     -> failed  (expected: failed)
+Kofi now: Kofi Owusu (020****321): GHS 5500.00
+
+--- PIN change ---
+Ama changes PIN with the wrong old PIN               -> failed  (expected: failed)
+Ama changes PIN to '12a4' (not 4 digits)             -> failed  (expected: failed)
+Ama changes PIN from 1234 to 5678                    -> success (expected: success)
+Ama withdraws GHS 200.00 with the old PIN            -> failed  (expected: failed)
+Ama withdraws GHS 200.00 with the new PIN            -> success (expected: success)
+
+--- Invalid wallet details are caught ---
+Caught IllegalArgumentException: Invalid phone number '02441234': it must be 10 digits starting with 0
+Caught IllegalArgumentException: Invalid phone number '2441234567': it must be 10 digits starting with 0
+Caught IllegalArgumentException: Invalid PIN: it must be exactly 4 digits
+
+--- Final wallets ---
+Ama Mensah (024****567): GHS 1000.00 | transactions: 4
+Kofi Owusu (020****321): GHS 5500.00 | transactions: 4

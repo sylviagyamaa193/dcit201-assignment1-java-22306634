@@ -1,0 +1,19 @@
+=== Question 3: Staff Payroll (Polymorphism) ===
+
+--- Staff (toString uses each object's own getRole() and calculatePay()) ---
+[S001] Akosua Asante | Salaried | Pay: GHS 4500.00
+[H002] Yaw Darko | Hourly | Pay: GHS 4375.00
+[C003] Efua Ansah | Commission | Pay: GHS 3500.00
+[I004] Kwame Boateng | Intern | Pay: GHS 1200.00
+
+Total payroll: GHS 13575.00
+
+--- Bonus for Yaw Darko (overloaded calculateBonus) ---
+calculateBonus(e)      [default 10%]: GHS 437.50
+calculateBonus(e, 15)  [15%]:         GHS 656.25
+
+--- describe() for every employee (pattern matching with instanceof) ---
+Akosua Asante is on a fixed amount of GHS 4500.00 per month.
+Yaw Darko worked 170.0 hours this month.
+Efua Ansah sold GHS 30000.00 worth of goods this month.
+Kwame Boateng is on a fixed amount of GHS 1200.00 per month.
